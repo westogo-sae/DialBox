@@ -1,0 +1,4 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/Editor/DialBoxEditor.uss?fileID=7433441132597879392&amp;guid=83e1d228e3aafa9afb9fe0f628c3ea74&amp;type=3#DialBoxEditor" />
+    <ui:VisualElement name="cell-default" class="cell-splitter" style="transition-duration: 1s; background-color: rgba(93, 51, 161, 0.92); border-left-color: rgba(44, 44, 53, 0.92); border-right-color: rgba(44, 44, 53, 0.92); border-top-color: rgba(44, 44, 53, 0.92); border-bottom-color: rgba(44, 44, 53, 0.92); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px;" />
+</ui:UXML>

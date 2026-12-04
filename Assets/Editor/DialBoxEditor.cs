@@ -10,20 +10,23 @@ namespace Westhouse.DialBox
     public class DialBoxEditor : EditorWindow
     {
         [SerializeField] private VisualTreeAsset VisualTreeAsset = default;
-        [SerializeField] private VisualTreeAsset cellTreeAsset = default;
+        //[SerializeField] private VisualTreeAsset cellTreeAsset = default;
+        [SerializeField] private VisualNodeReferencer vNodeReferencer;
 
-        [MenuItem("Tools/DialBox")]
-        public static void ShowExample()
-        {
-            DialBoxEditor wnd = GetWindow<DialBoxEditor>();
-        }
+        public Dictionary<DialNodeType, VisualTreeAsset> cellTreeAssetHash {get {return vNodeReferencer.vNodeCollectionHash;}}
 
-        private DiagGridManipulator gridManipulator;
+        public static DialBoxEditor active;
+
+        public DiagGridManipulator grid {get; private set;}
         private DialBox activeDialBox;
+        public DiagCellManipulator selectedCell;
         //private fileDialogue
         public void CreateGUI()
         {
-            Debug.Log(activeDialBox);
+            active = this;
+
+            //assemble Visual node uxml references
+            vNodeReferencer.AssembleHash();
             // Each editor window contains a root VisualElement object
             VisualElement root = rootVisualElement;
 
@@ -32,45 +35,77 @@ namespace Westhouse.DialBox
             root.Add(labelFromUXML);
 
 
-            AssignManipulators(root);
-            gridManipulator.Repaint();
+            // Generate Grid
+            VisualElement gridElement = root.Query(name: "grid");
+            grid = new DiagGridManipulator(gridElement);
+            gridElement.AddManipulator(grid);
 
+            grid.Repaint();
+
+            GenerateCellSources(root.Q<VisualElement>("cell-drawer"));
+
+            BindButtons(root);
+
+            root.Q<IMGUIContainer>("inpsector-gui").onGUIHandler += OnDrawInpsector;
+        }
+
+        private void OnDrawInpsector()
+        {
+            if(selectedCell == null) return;
+            
+            selectedCell.DrawNodeInpsector();
+        }
+
+        private void BindButtons(VisualElement root)
+        {
             (root.Q(name:"save") as Button).clicked += Save;
-
-
+            (root.Q(name:"recenter") as Button).clicked += Recenter;
         }
 
 
-        private void AssignManipulators(VisualElement root)
+        private void GenerateCellSources(VisualElement container)
         {
-            //Cell Manipulators
-            List<VisualElement> cells = root.Query<VisualElement>(className: "cell").ToList();
+            
 
-            // foreach(var cell in cells)
-            // {
-            //     cell.AddManipulator(new DiagCellManipulator(cell));
-            // }
-            // Grid Manipulator
-            VisualElement grid = root.Query(name: "grid");
-            gridManipulator = new DiagGridManipulator(grid);
-            grid.AddManipulator(gridManipulator);
-
-            List<VisualElement> sources = root.Query<VisualElement>(className: "cell-source").ToList();
-
-            foreach(var source in sources)
+            foreach(var col in vNodeReferencer.vNodeDataRaw)
             {
-                source.AddManipulator(new CellSourceManipulator(source, gridManipulator));
+                DialNodeType type = col.type;
+                VisualElement source = cellTreeAssetHash[type].Instantiate();
+                source.AddToClassList("cell-source"); // not required anymore
+                
+                CellSourceManipulator sourceManipulator= new CellSourceManipulator(source, type, grid); 
+                source.AddManipulator(sourceManipulator);
+                
+                container.Add(source);
             }
         }
 
         public void Save()
         {
-            List<DialNode> newNodes = new();
-            foreach(var cell in gridManipulator.cells)
+            List<VisualNode> newNodes = new();
+            foreach(var cell in grid.cells)
             {
-                newNodes.Add(cell.WriteNode());
+                newNodes.Add(cell.WriteToNode());
             }
-            activeDialBox.nodes = newNodes.ToArray();
+            activeDialBox.vNodes = newNodes.ToArray();
+        }
+
+        public void Recenter()
+        {
+            if(grid.cells.Count <= 0) return;
+
+            Vector2Int highestCell = new Vector2Int(0, int.MaxValue);
+            foreach(var cell in grid.cells)
+            {
+                if(cell.gridIndex.y < highestCell.y) highestCell = cell.gridIndex;
+            }
+
+            foreach (var cell in grid.cells)
+            {
+                cell.gridIndex -= highestCell;
+            }
+            grid.offset = 0.5f * grid.target.localBound.size / grid.scale;
+            grid.Repaint();
         }
 
         public void Compile()
@@ -81,26 +116,30 @@ namespace Westhouse.DialBox
         {
             activeDialBox = dialBox;
 
-            foreach(var cell in gridManipulator.cells)
+            foreach(var cell in grid.cells)
             {
-                gridManipulator.target.Remove(cell.target); // remove all old cell;
+                grid.target.Remove(cell.target); // remove all old cell;
             }
-            gridManipulator.cells = new();
+            grid.cells = new();
 
-            if(dialBox.nodes != null)
-                foreach(var node in dialBox.nodes)
+            if(dialBox.vNodes != null)
+                foreach(var node in dialBox.vNodes)
                 {
-                    VisualElement cellElement = cellTreeAsset.Instantiate();
-                    DiagCellManipulator cellManipulator = new DiagCellManipulator(cellElement, gridManipulator);
-                    cellManipulator.ReadNode(node);
+                    VisualTreeAsset nodeUXML = cellTreeAssetHash[node.dialNode.Type()];
+                    VisualElement cellElement = nodeUXML.Instantiate();
+
+
+                    DiagCellManipulator cellManipulator = DiagCellManipulator.newCellOfType(cellElement, node.dialNode.Type());
+                    cellManipulator.ReadFromNode(node);
                     
-                    gridManipulator.cells.Add(cellManipulator);
-                    gridManipulator.target.Add(cellElement);
+                    grid.cells.Add(cellManipulator);
+                    grid.target.Add(cellElement);
                     
                 }
 
-            gridManipulator.Repaint();
+            grid.Repaint();
         }
+
     }
 
 }

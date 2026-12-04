@@ -1,8 +1,5 @@
-using System;
-using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.SocialPlatforms;
 using UnityEngine.UIElements;
 
 namespace Westhouse.DialBox
@@ -10,11 +7,13 @@ namespace Westhouse.DialBox
 
     public class CellSourceManipulator : PointerManipulator
     {
-        public CellType cellType {get; private set;}
+        public DialNodeType nodeType {get; private set;}
         private DiagGridManipulator grid;
-        public CellSourceManipulator(VisualElement target, DiagGridManipulator grid)
+        public CellSourceManipulator(VisualElement target, DialNodeType type, DiagGridManipulator grid)
         {
-            cellType = (CellType)GetCellFromName(target.name);
+            
+            nodeType = type;
+            //if(nodeType == DialNodeType.EMPTY) Debug.LogError("Could not find valid node type for "+target.name);
             this.grid = grid;
         }
         protected override void RegisterCallbacksOnTarget()
@@ -33,7 +32,7 @@ namespace Westhouse.DialBox
         private void OnPointerDown(PointerDownEvent evt)
         {
             //Create new cell of cellType
-            DiagCellManipulator newCell = SpawnNewCellofType();
+            DiagCellManipulator newCell = SpawnNewCellofThisType();
 
             Vector2 localPos = target.localBound.position;
             Vector2 worldPos = target.parent.LocalToWorld(localPos);
@@ -48,45 +47,21 @@ namespace Westhouse.DialBox
             evt.StopPropagation();
         }
 
-        private DiagCellManipulator SpawnNewCellofType()
+        private DiagCellManipulator SpawnNewCellofThisType()
         {
-            VisualElement newCell = target.Children().First().visualTreeAssetSource.Instantiate();
+            //duplicate the asset tree of the current source
+            VisualElement newCell = DialBoxEditor.active.cellTreeAssetHash[nodeType].Instantiate();
 
-            DiagCellManipulator manipulator = new DiagCellManipulator(newCell, grid);
+
+            DiagCellManipulator manipulator = DiagCellManipulator.newCellOfType(newCell, nodeType);
             newCell.AddManipulator(manipulator);
             grid.target.Add(newCell);
-
-            manipulator.cellType = cellType;
             
             manipulator.Repaint();
 
             return manipulator;
         }
 
-        private int GetCellFromName(string cellName)
-        {
-            cellName = cellName.ToLower();
-            switch(cellName)
-            {
-                case "dialogue": return 0;
-                case "group": return 1;
-                case "style": return 2;
-                case "reroute": return 3;
-                case "spacer": return 4;
-                default: return -1;
-            }
-        }
-    }
-
-    
-
-
-    public enum CellType
-    {
-        Dialogue,
-        Group,
-        Style,
-        Reroute,
-        Spacer,
+        
     }
 }

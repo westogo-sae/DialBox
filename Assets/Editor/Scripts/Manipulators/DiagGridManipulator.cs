@@ -10,8 +10,7 @@ namespace Westhouse.DialBox
 
     public class DiagGridManipulator : PointerManipulator
     {
-
-        private Vector2 offset;
+        public Vector2 offset;
         //private Vector2 maxOffset;
         public float scale {get; private set;} = 1;
         public float cellHeight {get; private set;} = 60;
@@ -71,6 +70,7 @@ namespace Westhouse.DialBox
 
         public void OnPointerDown(PointerDownEvent evt)
         {
+            if(evt.button == 0) SetCellAsSelected(null); // Deselect cell
             if(evt.button != 2) // middle mouse
                 return;
             
@@ -126,6 +126,11 @@ namespace Westhouse.DialBox
             Repaint();
         }
 
+        public void SetCellAsSelected(DiagCellManipulator cell)
+        {
+            DialBoxEditor.active.selectedCell = cell;
+        }
+
         /// <summary>
         /// convert position in local space to virtual space considering grid offset and scale
         /// </summary>
@@ -159,6 +164,11 @@ namespace Westhouse.DialBox
             return VirtualToLocal(new Vector2(virtualX, virtualY));
         }
 
+        // public void SetGridOffset(Vector2Int gridOffset)
+        // {
+        //     offset = new Vector2(gridOffset.x * cellWidth, gridOffset.y * cellHeight) / scale;
+        // }
+
         public bool InBounds(Vector2 worldPos)
         {
             return target.worldBound.Contains(worldPos);
@@ -168,8 +178,9 @@ namespace Westhouse.DialBox
         {
             foreach(var cell in cells)
             {
-                if (cell.gridIndex == index)
-                    return true;
+                if (index.y == cell.gridIndex.y)
+                    if(index.x >= cell.gridIndex.x && index.x < cell.gridIndex.x + cell.span) // test for stretched cells
+                        return true;
             }
             
             return false;
@@ -182,7 +193,6 @@ namespace Westhouse.DialBox
             foreach(var cell in cells)
             {
                 cell.Repaint();
-                Debug.Log(cell.gridIndex);
             }
         }
     }
