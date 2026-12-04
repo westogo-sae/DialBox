@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -19,12 +20,25 @@ namespace Westhouse.DialBox
         {
             //abstract dialNode must be defined polymorphically
             dialNode = new StartDialNode();
+            frozen = true;
         }
+
+        // public override void ReadFromNode(VisualNode vNode)
+        // {
+        //     base.ReadFromNode(vNode);
+        // }
 
         public override void DrawNodeInpsector()
         {
-            throw new System.NotImplementedException();
+            //throw new System.NotImplementedException();
             // data to be written to polynode...
+            
+             if(GUILayout.RepeatButton("Yes"))
+            {
+                GUILayout.Label("HelloWorld");
+                Debug.Log("Buhhh");
+            }
+            GUILayout.Label("Goodbye world");
         }
     }
 }

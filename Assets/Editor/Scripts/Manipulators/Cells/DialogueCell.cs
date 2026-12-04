@@ -25,7 +25,7 @@ namespace Westhouse.DialBox
 
         public override void DrawNodeInpsector()
         {
-            throw new System.NotImplementedException();
+            //throw new System.NotImplementedException();
             // data to be written to polynode...
         }
     }

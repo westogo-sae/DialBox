@@ -16,12 +16,13 @@ MonoBehaviour:
   - type: 0
     UXMLAsset: {fileID: 9197481963319205126, guid: c9baf460b5cfce4cea8eba02bbeae97c, type: 3}
   - type: 1
-    UXMLAsset: {fileID: 9197481963319205126, guid: c9baf460b5cfce4cea8eba02bbeae97c, type: 3}
+    UXMLAsset: {fileID: 9197481963319205126, guid: 3aea24cd97587ebeea4c99b90a574b63, type: 3}
   - type: 2
-    UXMLAsset: {fileID: 9197481963319205126, guid: c9baf460b5cfce4cea8eba02bbeae97c, type: 3}
+    UXMLAsset: {fileID: 9197481963319205126, guid: 186a78349c275528f87a6f91f9469c6a, type: 3}
   - type: 3
-    UXMLAsset: {fileID: 9197481963319205126, guid: c9baf460b5cfce4cea8eba02bbeae97c, type: 3}
+    UXMLAsset: {fileID: 9197481963319205126, guid: a81bc575b3e602106823a5a56607ada1, type: 3}
   - type: 4
-    UXMLAsset: {fileID: 9197481963319205126, guid: c9baf460b5cfce4cea8eba02bbeae97c, type: 3}
+    UXMLAsset: {fileID: 9197481963319205126, guid: 775519ebe4c253943997dfba672243ae, type: 3}
   - type: 5
     UXMLAsset: {fileID: 9197481963319205126, guid: c9baf460b5cfce4cea8eba02bbeae97c, type: 3}
+  includeInDrawer: 02000000030000000400000005000000

@@ -9,27 +9,25 @@ namespace Westhouse.DialBox
         [SerializeField]
         public VisualNode[] vNodes;
 
+        void Reset() // initialize new Dialbox with a 0, 0 start node
+        {
+            VisualNode startNode = new VisualNode();
+            startNode.gridIndex = new Vector2Int(0, 0);
+            startNode.span = 1;
+            startNode.name = "start";
+            startNode.dialNode = new StartDialNode();
+
+            vNodes = new VisualNode[1]{startNode};
+        }
         void OnEnable()
         {
             #if UNITY_EDITOR
                 UnityEditor.EditorUtility.SetDirty(this);
             #endif
         }
-        public void Recompile()
-        {
-            throw new NotImplementedException();
-            
-        }
-        /// <summary>
-        /// updates and assigns node inputs and outputs to update the tree according to the current grid setup
-        /// </summary>
-        /// <param name="startNode"></param>
-        /// <returns>The first actual node in the tree excluding start node</returns>
-        public DialNode BuildNodeTree(VisualNode startNode)
-        {
-            return null;
-        }
+
     }
+    //////////// It Can Be Assumed that vNodes[0] will always be the root node.
 
 
     [Serializable]
@@ -39,7 +37,7 @@ namespace Westhouse.DialBox
         public int span;
         public string name;
 
-        [SerializeField]
+        [SerializeReference]
         public DialNode dialNode;
     }
 

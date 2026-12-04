@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
-using UnityEngine.Windows.Speech;
 
 namespace Westhouse.DialBox
     {
@@ -10,7 +9,7 @@ namespace Westhouse.DialBox
     {
         [SerializeField]
         private vNodeDataCollection[] dataCollections;
-        public vNodeDataCollection[] vNodeDataRaw {get {return dataCollections;}}
+        public DialNodeType[] includeInDrawer;
         public Dictionary<DialNodeType, VisualTreeAsset> vNodeCollectionHash;
 
         public void AssembleHash()

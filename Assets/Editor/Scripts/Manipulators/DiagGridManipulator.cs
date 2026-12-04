@@ -174,10 +174,12 @@ namespace Westhouse.DialBox
             return target.worldBound.Contains(worldPos);
         }
 
-        public bool IndexOccupied(Vector2Int index)
+        public bool IndexOccupied(Vector2Int index, DiagCellManipulator ignoreCell = null)
         {
             foreach(var cell in cells)
             {
+                if(cell == ignoreCell) continue;
+                
                 if (index.y == cell.gridIndex.y)
                     if(index.x >= cell.gridIndex.x && index.x < cell.gridIndex.x + cell.span) // test for stretched cells
                         return true;

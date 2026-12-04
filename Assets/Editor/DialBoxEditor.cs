@@ -24,6 +24,7 @@ namespace Westhouse.DialBox
         public void CreateGUI()
         {
             active = this;
+            Debug.Log("bah");
 
             //assemble Visual node uxml references
             vNodeReferencer.AssembleHash();
@@ -54,6 +55,7 @@ namespace Westhouse.DialBox
             if(selectedCell == null) return;
             
             selectedCell.DrawNodeInpsector();
+
         }
 
         private void BindButtons(VisualElement root)
@@ -67,9 +69,9 @@ namespace Westhouse.DialBox
         {
             
 
-            foreach(var col in vNodeReferencer.vNodeDataRaw)
+            foreach(DialNodeType type in vNodeReferencer.includeInDrawer)
             {
-                DialNodeType type = col.type;
+                //DialNodeType type = col.type;
                 VisualElement source = cellTreeAssetHash[type].Instantiate();
                 source.AddToClassList("cell-source"); // not required anymore
                 
@@ -92,25 +94,36 @@ namespace Westhouse.DialBox
 
         public void Recenter()
         {
-            if(grid.cells.Count <= 0) return;
+            // if(grid.cells.Count <= 0) return;
 
-            Vector2Int highestCell = new Vector2Int(0, int.MaxValue);
-            foreach(var cell in grid.cells)
-            {
-                if(cell.gridIndex.y < highestCell.y) highestCell = cell.gridIndex;
-            }
+            // //centers on the highest cell in the dialBox
+            // Vector2Int highestCell = new Vector2Int(0, int.MaxValue);
+            // foreach(var cell in grid.cells)
+            // {
+            //     if(cell.gridIndex.y < highestCell.y) highestCell = cell.gridIndex;
+            // }
 
-            foreach (var cell in grid.cells)
-            {
-                cell.gridIndex -= highestCell;
-            }
-            grid.offset = 0.5f * grid.target.localBound.size / grid.scale;
+            // foreach (var cell in grid.cells)
+            // {
+            //     cell.gridIndex -= highestCell;
+            // }
+            if(float.IsNaN(grid.target.localBound.size.x))
+                grid.offset = 0.35f * position.size / grid.scale;
+            else
+                grid.offset = 0.5f * grid.target.localBound.size / grid.scale;
+            
             grid.Repaint();
         }
 
         public void Compile()
         {
-            activeDialBox.Recompile();
+            //activeDialBox.Recompile();
+
+            ///seperate nodes into rows
+            /// 
+            /// foreach node in row check if there is a node below any occupied indexes in the next row
+            /// ensure no duplicates of nodes are added
+            /// 
         }
         public void Load(DialBox dialBox)
         {
@@ -136,8 +149,9 @@ namespace Westhouse.DialBox
                     grid.target.Add(cellElement);
                     
                 }
-
-            grid.Repaint();
+            
+            Recenter(); 
+            //grid.Repaint();
         }
 
     }

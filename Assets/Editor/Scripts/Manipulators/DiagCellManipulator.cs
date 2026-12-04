@@ -12,6 +12,7 @@ namespace Westhouse.DialBox
         public abstract void DrawNodeInpsector();
 
         protected DialNode dialNode;
+        protected bool frozen = false;
         DiagGridManipulator grid;
         public Vector2Int gridIndex;
         public int span = 1;
@@ -68,6 +69,9 @@ namespace Westhouse.DialBox
                 if(evt.button != buttonID)
                 return;
 
+                grid.SetCellAsSelected(this);
+
+                if(frozen) return;
                 //switch to absolute
                 target.style.position = Position.Absolute;
 
@@ -84,7 +88,6 @@ namespace Westhouse.DialBox
                 //ensures callbacks still occur when pointer is out of bounds;
                 target.CapturePointer(evt.pointerId);
 
-                grid.SetCellAsSelected(this);
 
                 //prevents event trickle down
                 evt.StopPropagation();
@@ -180,7 +183,7 @@ namespace Westhouse.DialBox
 
                 bool occupied = false; //test if any lanes in a spanning cell is occupied
                 for(int i = 0; i < span; i++)
-                    if(grid.IndexOccupied(newIndex + new Vector2Int(i, 0)))
+                    if(grid.IndexOccupied(newIndex + new Vector2Int(i, 0), this)) // ignore self
                         occupied = true;
 
                 if(occupied)
