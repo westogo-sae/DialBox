@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Westhouse.DialBox
+namespace Westhouse.DialBox.EditorTools
 {
 
     public abstract class DiagCellManipulator : PointerManipulator
@@ -11,18 +11,25 @@ namespace Westhouse.DialBox
         protected abstract int DefaultSpan();
         public abstract void DrawNodeInpsector();
 
-        protected DialNode dialNode;
-        protected bool frozen = false;
         DiagGridManipulator grid;
-        public Vector2Int gridIndex;
-        public int span = 1;
-        public string name;
+
+        public VisualNode visualNode {get; protected set;}
+        protected DialNode dialNode {get {return visualNode.dialNode;} set {visualNode.dialNode = value;}}
+        public Vector2Int gridIndex {get {return visualNode.gridIndex;} set {visualNode.gridIndex = value;}}
+        public int span {get {return visualNode.span;} set {visualNode.span = value;}}
+        public string name  {get {return visualNode.name;} set {visualNode.name = value;}}
+
         bool hasIndex;
+        protected bool frozen = false;
+    
         public DiagCellManipulator(VisualElement target)
         {
             this.target = target;
             this.grid = DialBoxEditor.active.grid;
+
+            visualNode = new();
             span = DefaultSpan();
+
             target.AddToClassList("cell");
         }
 
@@ -186,15 +193,19 @@ namespace Westhouse.DialBox
                     if(grid.IndexOccupied(newIndex + new Vector2Int(i, 0), this)) // ignore self
                         occupied = true;
 
-                if(occupied)
+                if(occupied) // ignore command
                 {
-                    if(!hasIndex)
+                    if(!hasIndex) // delete if it has not been placed yet
                         DeleteCell();
                         
                 }else
                 {
+                    DialBoxEditor.active.UpdateNodeRowHash(visualNode, gridIndex, newIndex, hasIndex);
+                    
                     hasIndex = true;
                     gridIndex = newIndex;
+
+                    DialBoxEditor.active.UpdateNodeReferences(visualNode);
                 }
 
                 Repaint();
@@ -205,6 +216,7 @@ namespace Westhouse.DialBox
         public void DeleteCell()
         {
             grid.cells.Remove(this);
+            DialBoxEditor.active.activeDialBox.vNodes.Remove(visualNode);
             target.RemoveFromHierarchy();
         }
 
@@ -221,28 +233,29 @@ namespace Westhouse.DialBox
             target.style.height = grid.cellHeight * grid.scale;
         }
 
-        public virtual VisualNode WriteToNode()
-        {
-            VisualNode vNode = new VisualNode();
+        // public virtual VisualNode WriteToNode()
+        // {
+        //     VisualNode vNode = new VisualNode();
 
-            vNode.gridIndex = gridIndex;
-            vNode.name = name;
-            vNode.span = span;
+        //     vNode.gridIndex = gridIndex;
+        //     vNode.name = name;
+        //     vNode.span = span;
 
-            vNode.dialNode = dialNode; 
+        //     vNode.dialNode = dialNode; 
 
-            return vNode;
-        }
+        //     return vNode;
+        // }
 
-        public virtual void ReadFromNode(VisualNode vNode)
+        public virtual void LoadNode(VisualNode vNode)
         {
             //enures not accidentally deleted
             hasIndex = true;
 
-            gridIndex = vNode.gridIndex;
-            name = vNode.name;
-            span = vNode.span;
-            dialNode = vNode.dialNode;
+            // gridIndex = vNode.gridIndex;
+            // name = vNode.name;
+            // span = vNode.span;
+            // dialNode = vNode.dialNode;
+            visualNode = vNode;
         }
 
 

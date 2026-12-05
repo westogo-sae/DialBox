@@ -17,10 +17,12 @@ MonoBehaviour:
     span: 1
     name: start
     dialNode:
-      rid: 7671586293536784747
+      rid: 7671586319514206307
   references:
     version: 2
     RefIds:
-    - rid: 7671586293536784747
+    - rid: 7671586319514206307
       type: {class: StartDialNode, ns: Westhouse.DialBox, asm: Assembly-CSharp}
-      data: 
+      data:
+        nodesIn: []
+        nodesOut: []

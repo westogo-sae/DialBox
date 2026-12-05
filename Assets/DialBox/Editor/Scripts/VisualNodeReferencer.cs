@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Westhouse.DialBox
+namespace Westhouse.DialBox.EditorTools
     {
     [CreateAssetMenu(fileName = "VisualNodeReferencer", menuName = "Scriptable Objects/VisualNodeReferencer")]
     public class VisualNodeReferencer : ScriptableObject

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Westhouse.DialBox
+namespace Westhouse.DialBox.EditorTools
 {
 
     public class CharacterCell : DiagCellManipulator

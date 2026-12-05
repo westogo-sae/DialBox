@@ -2,7 +2,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Westhouse.DialBox
+namespace Westhouse.DialBox.EditorTools
 {
 
     public class CellSourceManipulator : PointerManipulator
@@ -42,7 +42,8 @@ namespace Westhouse.DialBox
             VisualElement nestedCell = newCell.target.Children().First();
             // nestedCell.style.width = Length.Percent(100);
             // nestedCell.style.height = Length.Percent(100);
-            grid.cells.Add(newCell);
+            grid.AddNewCell(newCell);
+            //DialBoxEditor.active.
 
             evt.StopPropagation();
         }

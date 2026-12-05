@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.UIElements;
 
-namespace Westhouse.DialBox
+namespace Westhouse.DialBox.EditorTools
     {
 
     public class DiagGridManipulator : PointerManipulator
@@ -124,6 +124,13 @@ namespace Westhouse.DialBox
             snapDebug.style.height = cellHeight * scale;
             
             Repaint();
+        }
+
+        public void AddNewCell(DiagCellManipulator cell)
+        {
+            ///
+            cells.Add(cell);
+            DialBoxEditor.active.activeDialBox.vNodes.Add(cell.visualNode);
         }
 
         public void SetCellAsSelected(DiagCellManipulator cell)

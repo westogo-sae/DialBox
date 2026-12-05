@@ -4,7 +4,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Westhouse.DialBox
+namespace Westhouse.DialBox.EditorTools
 {
 
     public class DialBoxEditor : EditorWindow
@@ -15,10 +15,13 @@ namespace Westhouse.DialBox
 
         public Dictionary<DialNodeType, VisualTreeAsset> cellTreeAssetHash {get {return vNodeReferencer.vNodeCollectionHash;}}
 
+        Dictionary<int, List<VisualNode>> rowNodeHash; // a hash storing the nodes per row in horizontal order
+
+
         public static DialBoxEditor active;
 
         public DiagGridManipulator grid {get; private set;}
-        private DialBox activeDialBox;
+        public DialBox activeDialBox;
         public DiagCellManipulator selectedCell;
         //private fileDialogue
         public void CreateGUI()
@@ -84,12 +87,12 @@ namespace Westhouse.DialBox
 
         public void Save()
         {
-            List<VisualNode> newNodes = new();
-            foreach(var cell in grid.cells)
-            {
-                newNodes.Add(cell.WriteToNode());
-            }
-            activeDialBox.vNodes = newNodes.ToArray();
+            // List<VisualNode> newNodes = new();
+            // foreach(var cell in grid.cells)
+            // {
+            //     newNodes.Add(cell.WriteToNode());
+            // }
+            // activeDialBox.vNodes = newNodes.ToArray();
         }
 
         public void Recenter()
@@ -115,19 +118,19 @@ namespace Westhouse.DialBox
             grid.Repaint();
         }
 
-        public void Compile()
+        public void CompileDialBoxNodes()
         {
-            //activeDialBox.Recompile();
-
             ///seperate nodes into rows
-            /// 
+            // foreach(var vNode in )
             /// foreach node in row check if there is a node below any occupied indexes in the next row
             /// ensure no duplicates of nodes are added
-            /// 
+            /// pass through / ignore buffers / portals
+            
         }
         public void Load(DialBox dialBox)
         {
             activeDialBox = dialBox;
+            rowNodeHash = new();
 
             foreach(var cell in grid.cells)
             {
@@ -143,15 +146,115 @@ namespace Westhouse.DialBox
 
 
                     DiagCellManipulator cellManipulator = DiagCellManipulator.newCellOfType(cellElement, node.dialNode.Type());
-                    cellManipulator.ReadFromNode(node);
+                    //cellManipulator.ReadFromNode(node);
+                    cellManipulator.LoadNode(node);
                     
                     grid.cells.Add(cellManipulator);
                     grid.target.Add(cellElement);
+
+                    HashNodeInRow(node.gridIndex.y, node);
                     
                 }
             
             Recenter(); 
             //grid.Repaint();
+        }
+
+        private void HashNodeInRow(int row, VisualNode newNode)
+        {
+            if(!rowNodeHash.ContainsKey(row))
+                rowNodeHash.Add(row, new());
+
+            List<VisualNode> nodeRow = rowNodeHash[row];
+            //insert in horizontal order
+            AddNodeInHorizontalOrder(newNode, nodeRow);
+        }
+
+        public void UpdateNodeRowHash(VisualNode vNode, Vector2Int oldIndex, Vector2Int newIndex, bool hasOldIndex = true)
+        {
+            //remove from nodeRowHash
+            if(hasOldIndex)
+                rowNodeHash[oldIndex.y].Remove(vNode);
+
+            // ReAdd To hash in new Row
+            HashNodeInRow(newIndex.y, vNode); // also orders nodes correctly
+        }
+
+        public void UpdateNodeReferences(VisualNode vNode)
+        {
+            //remove active references on other nodes and self
+            if(vNode.dialNode.nodesIn != null)
+            {
+                foreach(var inNode in vNode.dialNode.nodesIn)
+                {
+                    if(inNode.nodesOut != null)
+                        inNode.nodesOut.Remove(vNode.dialNode);
+                }
+            }
+            vNode.dialNode.nodesIn = new();
+
+            if(vNode.dialNode.nodesOut != null)
+            {
+                foreach(var outNode in vNode.dialNode.nodesOut)
+                {
+                    if(outNode.nodesIn != null)
+                        outNode.nodesIn.Remove(vNode.dialNode);
+                }
+            }
+            vNode.dialNode.nodesOut = new();
+
+            //Search and update references to new node and reensure order of new nodes
+            foreach(var newNode in SearchRowSpan(vNode.gridIndex.y-1, vNode.gridIndex.x, vNode.gridIndex.x + vNode.span)) // search above
+            {
+                //new nodes need to re-search to ensure node order
+                newNode.dialNode.nodesOut = new();
+                foreach(var reNode in SearchRowSpan(vNode.gridIndex.y, newNode.gridIndex.x, newNode.gridIndex.x + newNode.span))
+                {
+                    newNode.dialNode.nodesOut.Add(reNode.dialNode);
+                }
+                vNode.dialNode.nodesIn.Add(newNode.dialNode);
+            }
+
+            foreach(var newNode in SearchRowSpan(vNode.gridIndex.y+1, vNode.gridIndex.x, vNode.gridIndex.x + vNode.span)) // search below
+            {
+                //new nodes need to re-search to ensure node order
+                newNode.dialNode.nodesIn = new();
+                foreach(var reNode in SearchRowSpan(vNode.gridIndex.y, newNode.gridIndex.x, newNode.gridIndex.x + newNode.span))
+                {
+                    newNode.dialNode.nodesIn.Add(reNode.dialNode);
+                }
+                vNode.dialNode.nodesOut.Add(newNode.dialNode);
+            }
+
+        }
+
+        private List<VisualNode> SearchRowSpan(int row, int spanStart, int spanEnd)
+        {
+            List<VisualNode> vNodes = new();
+            if(!rowNodeHash.ContainsKey(row)) return vNodes;
+
+            foreach(var newNode in rowNodeHash[row])
+            {
+                //if the node has any point contained in the span
+                if(newNode.gridIndex.x < spanEnd && newNode.gridIndex.x + newNode.span > spanStart)
+                    vNodes.Add(newNode); // already in order
+            }
+            return vNodes;
+        }
+
+        private void AddNodeInHorizontalOrder(VisualNode vNode, List<VisualNode> list)
+        {
+            for(int i = 0; i < list.Count; i++)
+            {
+                if(vNode.gridIndex.x < list[i].gridIndex.x)
+                {
+                    list.Insert(i, vNode);
+                    return;
+                }
+               
+            } //if largest
+            list.Add(vNode);
+            return;
         }
 
     }

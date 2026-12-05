@@ -1,7 +1,7 @@
 using UnityEditor;
 using UnityEngine;
 
-namespace Westhouse.DialBox
+namespace Westhouse.DialBox.EditorTools
 {
     [CustomEditor(typeof(DialBox))]
     public class DialBoxInspector : Editor

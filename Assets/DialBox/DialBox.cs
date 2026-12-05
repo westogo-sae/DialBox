@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Westhouse.DialBox
@@ -7,7 +8,7 @@ namespace Westhouse.DialBox
     public class DialBox : ScriptableObject
     {
         [SerializeField]
-        public VisualNode[] vNodes;
+        public List<VisualNode> vNodes;
 
         void Reset() // initialize new Dialbox with a 0, 0 start node
         {
@@ -17,7 +18,7 @@ namespace Westhouse.DialBox
             startNode.name = "start";
             startNode.dialNode = new StartDialNode();
 
-            vNodes = new VisualNode[1]{startNode};
+            vNodes = new(){startNode};
         }
         void OnEnable()
         {

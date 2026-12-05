@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Westhouse.DialBox
@@ -7,8 +8,10 @@ namespace Westhouse.DialBox
     public class DialNode
     {
         public virtual DialNodeType Type() {return 0;} // default to empty
-        public DialNode[] nodesIn;
-        public DialNode[] nodesOut;
+        [SerializeReference]
+        public List<DialNode> nodesIn;
+        [SerializeReference]
+        public List<DialNode> nodesOut;
 
         
         public static DialNodeType NameToType(string name)

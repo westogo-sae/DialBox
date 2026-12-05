@@ -1,26 +1,26 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Westhouse.DialBox
+namespace Westhouse.DialBox.EditorTools
 {
 
-    public class BrancherCell : DiagCellManipulator
+    public class BufferCell : DiagCellManipulator
     {
-        protected override bool IsStretchable() {return true;}
+        protected override bool IsStretchable() {return false;}
         
-        protected override int DefaultSpan() {return 3;}
+        protected override int DefaultSpan() {return 1;}
 
-        private BrancherDialNode polyNode
+        private BufferDialNode polyNode
         {get{
-            return dialNode as BrancherDialNode;
+            return dialNode as BufferDialNode;
         }}
 
-        public BrancherCell(VisualElement target) : base(target)
+        public BufferCell(VisualElement target) : base(target)
         {
             Debug.LogWarning("Empty Cell was created, check if references are correct");
 
             //abstract dialNode must be defined polymorphically
-            dialNode = new BrancherDialNode();
+            dialNode = new BufferDialNode();
         }
 
         public override void DrawNodeInpsector()
