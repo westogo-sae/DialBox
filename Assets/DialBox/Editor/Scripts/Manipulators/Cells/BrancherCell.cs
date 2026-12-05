@@ -17,10 +17,21 @@ namespace Westhouse.DialBox.EditorTools
 
         public BrancherCell(VisualElement target) : base(target)
         {
-            Debug.LogWarning("Empty Cell was created, check if references are correct");
 
             //abstract dialNode must be defined polymorphically
             dialNode = new BrancherDialNode();
+        }
+
+        public override bool Validate(out string validationMessage)
+        {
+            //ensure in nodes have no other connections
+            foreach(var inNode in dialNode.NodeInRefsRaw)
+                if(inNode.NodeOutRefsRaw.Count > 1)
+                {
+                    validationMessage = "cells cannot stack on multiple nodes if stacked on splitter";
+                    return false;
+                }
+            return base.Validate(out validationMessage);
         }
 
         public override void DrawNodeInpsector()

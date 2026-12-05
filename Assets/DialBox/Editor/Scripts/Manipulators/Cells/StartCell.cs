@@ -28,6 +28,16 @@ namespace Westhouse.DialBox.EditorTools
         //     base.ReadFromNode(vNode);
         // }
 
+        public override bool Validate(out string validationMessage)
+        {
+            if(dialNode.NodeOutRefsRaw.Count <= 0)
+            {
+                validationMessage = "Start should be connected to at least one node";
+                return false;
+            }else
+                return base.Validate(out validationMessage);
+        }
+
         public override void DrawNodeInpsector()
         {
             //throw new System.NotImplementedException();

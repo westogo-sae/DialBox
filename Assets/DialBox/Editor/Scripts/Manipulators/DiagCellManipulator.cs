@@ -258,6 +258,16 @@ namespace Westhouse.DialBox.EditorTools
             visualNode = vNode;
         }
 
+        /// <summary>
+        /// checks validation of cell
+        /// </summary>
+        /// <returns>false if a validation error occured</returns>
+        public virtual bool Validate(out string validationMessage)
+        {
+            validationMessage = "No Error";
+            return true;
+        }
+
 
         public static DiagCellManipulator newCellOfType(VisualElement target, DialNodeType type)
         {

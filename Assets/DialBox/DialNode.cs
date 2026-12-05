@@ -7,13 +7,23 @@ namespace Westhouse.DialBox
     [Serializable]
     public class DialNode
     {
+        public DialNode()
+        {
+            nodesIn = new();
+            nodesOut = new();
+        }
+
+        //user Tools
         public virtual DialNodeType Type() {return 0;} // default to empty
-        [SerializeReference]
-        public List<DialNode> nodesIn;
-        [SerializeReference]
-        public List<DialNode> nodesOut;
+
+
+        //private Data
+        [SerializeReference] private List<DialNode> nodesIn;
+        [SerializeReference] private List<DialNode> nodesOut;
 
         
+
+        //Dev Tools
         public static DialNodeType NameToType(string name)
         {
             switch(name.ToLower())
@@ -27,6 +37,14 @@ namespace Westhouse.DialBox
 
             }
         }
+
+        public readonly bool buffer = false;
+
+        /// <summary>
+        /// Raw Node Reference Data, Use at your own Risk
+        /// </summary>
+        public List<DialNode> NodeInRefsRaw {get {return nodesIn;} set { nodesIn = value;}}
+        public List<DialNode> NodeOutRefsRaw {get {return nodesOut;} set { nodesOut = value;}}
     }
     
     [Serializable]
@@ -43,6 +61,7 @@ namespace Westhouse.DialBox
     public class DialogueDialNode : DialNode
     {
         public override DialNodeType Type() {return DialNodeType.DIALOGUE;}
+        public string content;
     }
     [Serializable]
     public class BrancherDialNode : DialNode
@@ -52,12 +71,14 @@ namespace Westhouse.DialBox
     [Serializable]
     public class BufferDialNode : DialNode
     {
+        public readonly new bool buffer = true;
         public override DialNodeType Type() {return DialNodeType.BUFFER;}
     }
     [Serializable]
     public class CharacterDialNode : DialNode
     {
         public override DialNodeType Type() {return DialNodeType.CHARACTER;}
+        //character SO?
     }
     
 

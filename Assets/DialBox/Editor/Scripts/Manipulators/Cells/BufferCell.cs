@@ -17,8 +17,6 @@ namespace Westhouse.DialBox.EditorTools
 
         public BufferCell(VisualElement target) : base(target)
         {
-            Debug.LogWarning("Empty Cell was created, check if references are correct");
-
             //abstract dialNode must be defined polymorphically
             dialNode = new BufferDialNode();
         }

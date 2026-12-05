@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 
 namespace Westhouse.DialBox.EditorTools
     {
-    [CreateAssetMenu(fileName = "VisualNodeReferencer", menuName = "Scriptable Objects/VisualNodeReferencer")]
+    //[CreateAssetMenu(fileName = "VisualNodeReferencer", menuName = "Scriptable Objects/VisualNodeReferencer")]
     public class VisualNodeReferencer : ScriptableObject
     {
         [SerializeField]

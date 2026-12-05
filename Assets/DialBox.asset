@@ -17,12 +17,75 @@ MonoBehaviour:
     span: 1
     name: start
     dialNode:
-      rid: 7671586319514206307
+      rid: 7671586319514206471
+  - gridIndex: {x: 0, y: 1}
+    span: 1
+    name: 
+    dialNode:
+      rid: 7671586319514206472
+  - gridIndex: {x: -1, y: 2}
+    span: 3
+    name: 
+    dialNode:
+      rid: 7671586319514206473
+  - gridIndex: {x: 1, y: 1}
+    span: 2
+    name: 
+    dialNode:
+      rid: 7671586319514206474
+  - gridIndex: {x: -1, y: 3}
+    span: 1
+    name: 
+    dialNode:
+      rid: 7671586319514206475
+  - gridIndex: {x: 2, y: 4}
+    span: 1
+    name: 
+    dialNode:
+      rid: 7671586319514206476
+  useLocaliser: 0
   references:
     version: 2
     RefIds:
-    - rid: 7671586319514206307
+    - rid: 7671586319514206471
       type: {class: StartDialNode, ns: Westhouse.DialBox, asm: Assembly-CSharp}
       data:
         nodesIn: []
+        nodesOut:
+        - rid: 7671586319514206472
+    - rid: 7671586319514206472
+      type: {class: DialogueDialNode, ns: Westhouse.DialBox, asm: Assembly-CSharp}
+      data:
+        nodesIn:
+        - rid: 7671586319514206471
+        nodesOut:
+        - rid: 7671586319514206473
+        content: 
+    - rid: 7671586319514206473
+      type: {class: BrancherDialNode, ns: Westhouse.DialBox, asm: Assembly-CSharp}
+      data:
+        nodesIn:
+        - rid: 7671586319514206472
+        - rid: 7671586319514206474
+        nodesOut:
+        - rid: 7671586319514206475
+    - rid: 7671586319514206474
+      type: {class: DialogueDialNode, ns: Westhouse.DialBox, asm: Assembly-CSharp}
+      data:
+        nodesIn: []
+        nodesOut:
+        - rid: 7671586319514206473
+        content: 
+    - rid: 7671586319514206475
+      type: {class: DialogueDialNode, ns: Westhouse.DialBox, asm: Assembly-CSharp}
+      data:
+        nodesIn:
+        - rid: 7671586319514206473
         nodesOut: []
+        content: 
+    - rid: 7671586319514206476
+      type: {class: DialogueDialNode, ns: Westhouse.DialBox, asm: Assembly-CSharp}
+      data:
+        nodesIn: []
+        nodesOut: []
+        content: 

@@ -9,6 +9,7 @@ namespace Westhouse.DialBox
     {
         [SerializeField]
         public List<VisualNode> vNodes;
+        public bool useLocaliser;
 
         void Reset() // initialize new Dialbox with a 0, 0 start node
         {

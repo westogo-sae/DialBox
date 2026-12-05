@@ -19,6 +19,7 @@ namespace Westhouse.DialBox.EditorTools
 
 
         public static DialBoxEditor active;
+        private Label validationLabel;
 
         public DiagGridManipulator grid {get; private set;}
         public DialBox activeDialBox;
@@ -51,6 +52,7 @@ namespace Westhouse.DialBox.EditorTools
             BindButtons(root);
 
             root.Q<IMGUIContainer>("inpsector-gui").onGUIHandler += OnDrawInpsector;
+            validationLabel = root.Q<Label>("validation-label");
         }
 
         private void OnDrawInpsector()
@@ -63,7 +65,7 @@ namespace Westhouse.DialBox.EditorTools
 
         private void BindButtons(VisualElement root)
         {
-            (root.Q(name:"save") as Button).clicked += Save;
+            //(root.Q(name:"save") as Button).clicked += Save;
             (root.Q(name:"recenter") as Button).clicked += Recenter;
         }
 
@@ -180,52 +182,62 @@ namespace Westhouse.DialBox.EditorTools
             HashNodeInRow(newIndex.y, vNode); // also orders nodes correctly
         }
 
+
+        // I apologise for this function
         public void UpdateNodeReferences(VisualNode vNode)
         {
             //remove active references on other nodes and self
-            if(vNode.dialNode.nodesIn != null)
+            foreach(var inNode in vNode.dialNode.NodeInRefsRaw)
             {
-                foreach(var inNode in vNode.dialNode.nodesIn)
-                {
-                    if(inNode.nodesOut != null)
-                        inNode.nodesOut.Remove(vNode.dialNode);
-                }
+                inNode.NodeOutRefsRaw.Remove(vNode.dialNode); //Nodes Out
             }
-            vNode.dialNode.nodesIn = new();
+            vNode.dialNode.NodeInRefsRaw = new();
 
-            if(vNode.dialNode.nodesOut != null)
+
+            foreach(var outNode in vNode.dialNode.NodeOutRefsRaw)
             {
-                foreach(var outNode in vNode.dialNode.nodesOut)
-                {
-                    if(outNode.nodesIn != null)
-                        outNode.nodesIn.Remove(vNode.dialNode);
-                }
+                outNode.NodeInRefsRaw.Remove(vNode.dialNode); //Nodes In
             }
-            vNode.dialNode.nodesOut = new();
+            vNode.dialNode.NodeOutRefsRaw = new();
 
             //Search and update references to new node and reensure order of new nodes
             foreach(var newNode in SearchRowSpan(vNode.gridIndex.y-1, vNode.gridIndex.x, vNode.gridIndex.x + vNode.span)) // search above
             {
                 //new nodes need to re-search to ensure node order
-                newNode.dialNode.nodesOut = new();
+                newNode.dialNode.NodeOutRefsRaw = new();
                 foreach(var reNode in SearchRowSpan(vNode.gridIndex.y, newNode.gridIndex.x, newNode.gridIndex.x + newNode.span))
                 {
-                    newNode.dialNode.nodesOut.Add(reNode.dialNode);
+                    newNode.dialNode.NodeOutRefsRaw.Add(reNode.dialNode);
                 }
-                vNode.dialNode.nodesIn.Add(newNode.dialNode);
+                vNode.dialNode.NodeInRefsRaw.Add(newNode.dialNode);
             }
 
             foreach(var newNode in SearchRowSpan(vNode.gridIndex.y+1, vNode.gridIndex.x, vNode.gridIndex.x + vNode.span)) // search below
             {
                 //new nodes need to re-search to ensure node order
-                newNode.dialNode.nodesIn = new();
+                newNode.dialNode.NodeInRefsRaw = new();
                 foreach(var reNode in SearchRowSpan(vNode.gridIndex.y, newNode.gridIndex.x, newNode.gridIndex.x + newNode.span))
                 {
-                    newNode.dialNode.nodesIn.Add(reNode.dialNode);
+                    newNode.dialNode.NodeInRefsRaw.Add(reNode.dialNode);
                 }
-                vNode.dialNode.nodesOut.Add(newNode.dialNode);
+                vNode.dialNode.NodeOutRefsRaw.Add(newNode.dialNode);
             }
 
+
+            //TODO: optimise validation
+            ValidateCells();
+        }
+
+        private void ValidateCells()
+        {
+            foreach(var cell in grid.cells)
+                if(!cell.Validate(out string message)) // validation failed
+                {
+                    validationLabel.text = message;
+                    return;
+                }
+            
+            validationLabel.text = "" ;    //all validation passed               
         }
 
         private List<VisualNode> SearchRowSpan(int row, int spanStart, int spanEnd)
