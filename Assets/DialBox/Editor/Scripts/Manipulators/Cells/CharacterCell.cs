@@ -52,7 +52,7 @@ namespace Westhouse.DialBox.EditorTools
             polyNode.character = (DialCharacter)EditorGUILayout.ObjectField(polyNode.character, typeof(DialCharacter), false);
 
             if(polyNode.character != null)
-                polyNode.label = polyNode.character.characterName;
+                polyNode.label = polyNode.character.name;
             displayLabel.text = polyNode.label;
 
             if(polyNode.character == null) return;
@@ -64,7 +64,7 @@ namespace Westhouse.DialBox.EditorTools
             switch(polyNode.operation)
             {
                 case CharacterDialNode.Operation.SPEAK:
-                    polyNode.setActive = false; // cheeky I know
+                    polyNode.setActive = true; // cheeky I know
                     SetAsActiveToggle(true);
                 break;
                 case CharacterDialNode.Operation.SHOW:

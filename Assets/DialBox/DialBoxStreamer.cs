@@ -16,12 +16,15 @@ namespace Westhouse.DialBox
             return currentNode.HasOptionPrompts;
         }}
 
+        public DialCharacter activeSpeaker {get; private set;}
         /// <summary>
         /// All Dialogue Effects that Triggered since Last Next call;
         /// </summary>
         public List<DialEffect> DialogueEffectsTriggered {get; private set;}
         public DialBoxStreamer(DialBox dialBox)
         {
+            if(dialBox == null) throw new Exception("Cannot Initilise DialBoxStreamer with null dialbox, check references");
+
             loadedDial = dialBox;
             currentNode = loadedDial.vNodes[0].dialNode; // node[0] is assumed as Start
             routeHistory = new();
@@ -119,10 +122,13 @@ namespace Westhouse.DialBox
 
         private void AddCharacterEffectFromNode(CharacterDialNode node)
         {
-            DialogueEffectsTriggered.Add(new CharacterEffect(node, loadedDial.localiser));
-            if(node.setActive)
+            if(node.operation != CharacterDialNode.Operation.SPEAK) //prevent double adding speak effects
+                DialogueEffectsTriggered.Add(new CharacterEffect(node, loadedDial.localiser));
+            if(node.setActive) // speak event occured add additionally
             {
-                DialogueEffectsTriggered.Add(new CharacterSpeakEffect(node, loadedDial.localiser)); //add a speak specific Effect
+                CharacterSpeakEffect speakEff = new CharacterSpeakEffect(node, loadedDial.localiser);
+                DialogueEffectsTriggered.Add(speakEff); //add a speak specific Effect
+                activeSpeaker = speakEff.Character;
             }
         }
 
@@ -187,8 +193,21 @@ namespace Westhouse.DialBox
         {
             private CharacterDialNode nodeRef;
             private DialCharacter localisedCharacter;
+            /// <summary>
+            /// A localised copy of the Character triggering the Character Effect
+            /// </summary>
             public DialCharacter Character {get{return localisedCharacter;}}
+            /// <summary>
+            /// the slot ID For the Character Effect
+            /// Set by CHARACTER_SHOW & CHARACTER_MOVE
+            /// </summary>
             public int slotID;
+
+            /// <summary>
+            /// the expression ID For the Character Effect
+            /// Set by CHARACTER_SHOW & CHARACTER_EXPRESS
+            /// </summary>
+            public int expressionID;
             public CharacterEffect(CharacterDialNode characterDialNode, Localiser localiser = null)
             {
                 nodeRef = characterDialNode;
@@ -196,7 +215,7 @@ namespace Westhouse.DialBox
                 //localise character
                 localisedCharacter = ScriptableObject.Instantiate<DialCharacter>(nodeRef.character);
                 if(localiser != null)
-                    localisedCharacter.characterName = localiser.Localise(localisedCharacter.characterName, Localiser.LocaliseType.CHARACTERNAME);
+                    localisedCharacter.name = localiser.Localise(localisedCharacter.name, Localiser.LocaliseType.CHARACTERNAME);
             }
             public override DailEffectType GetType()
             {

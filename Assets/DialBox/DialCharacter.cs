@@ -6,7 +6,7 @@ namespace Westhouse.DialBox
     [CreateAssetMenu(fileName = "New DialBox Character", menuName = "Scriptable Objects/DialCharacter")]
     public class DialCharacter : ScriptableObject
     {
-        public string characterName;
+        public new string name;
 
 
         [SerializeField]
