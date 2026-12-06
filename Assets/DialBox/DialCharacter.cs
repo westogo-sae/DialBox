@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Westhouse.DialBox
 {
 
-    [CreateAssetMenu(fileName = "New DialBox Character", menuName = "Scriptable Objects/DialCharacter")]
+    [CreateAssetMenu(fileName = "New DialBox Character", menuName = "DialBox/DialCharacter")]
     public class DialCharacter : ScriptableObject
     {
         public new string name;

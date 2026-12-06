@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Westhouse.DialBox
 {
 
-    [CreateAssetMenu(fileName = "Localiser", menuName = "Scriptable Objects/Localiser")]
+    [CreateAssetMenu(fileName = "Localiser", menuName = "DialBox/Localiser")]
     public class Localiser : ScriptableObject
     {
         [System.Serializable]

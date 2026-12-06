@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Westhouse.DialBox
 {
-    [CreateAssetMenu(fileName = "DialBox", menuName = "Scriptable Objects/DialBox")]
+    [CreateAssetMenu(fileName = "New DialBox", menuName = "DialBox/DialBox")]
     public class DialBox : ScriptableObject
     {
         [SerializeField]
