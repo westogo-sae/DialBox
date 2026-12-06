@@ -38,7 +38,7 @@ namespace Westhouse.DialBox.EditorTools
             polyNode.optionPrompts = new string[dialNode.NodeOutRefsRaw.Count];
             for(int i = 0; i < polyNode.optionPrompts.Length; i++)
             {
-                if(i >= tempstrs.Length) break;
+                if(tempstrs != null && i >= tempstrs.Length) break;
                 
                 polyNode.optionPrompts[i] = tempstrs[i];
             }

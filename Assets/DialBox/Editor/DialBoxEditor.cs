@@ -67,7 +67,9 @@ namespace Westhouse.DialBox.EditorTools
                 selectedCell.target.Children().First().RemoveFromClassList("cell-selected");
             selectedCell = cell;
             if(selectedCell != null)
-                selectedCell.target.Children().First().AddToClassList("cell-selected");            
+                selectedCell.target.Children().First().AddToClassList("cell-selected");  
+
+            ValidateCells();          
         }
 
         private void OnDrawInpsector()

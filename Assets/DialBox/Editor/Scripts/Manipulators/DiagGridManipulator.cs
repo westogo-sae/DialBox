@@ -16,7 +16,7 @@ namespace Westhouse.DialBox.EditorTools
         float maxZoom = 4;
         float minZoom = 0.5f;
         GridLinesElement gridLines;
-        Label snapDebug;
+        //Label snapDebug;
         //Random Access reference to all cells created
         public List<DiagCellManipulator> cells;
 
@@ -29,16 +29,16 @@ namespace Westhouse.DialBox.EditorTools
             cells = new();
             Repaint();
 
-            snapDebug = new Label();
-            snapDebug.style.position = Position.Absolute;
-            snapDebug.style.width = cellWidth;
-            snapDebug.style.height = cellHeight;
-            snapDebug.style.alignContent = Align.Center;
-            snapDebug.style.justifyContent = Justify.Center;
-            snapDebug.style.display = DisplayStyle.Flex;
-            snapDebug.style.color = new Color(0.8f, 0.3f, 0.3f);
+            // snapDebug = new Label();
+            // snapDebug.style.position = Position.Absolute;
+            // snapDebug.style.width = cellWidth;
+            // snapDebug.style.height = cellHeight;
+            // snapDebug.style.alignContent = Align.Center;
+            // snapDebug.style.justifyContent = Justify.Center;
+            // snapDebug.style.display = DisplayStyle.Flex;
+            // snapDebug.style.color = new Color(0.8f, 0.3f, 0.3f);
 
-            target.Add(snapDebug);
+            //target.Add(snapDebug);
         }
 
         protected override void RegisterCallbacksOnTarget()
@@ -86,12 +86,12 @@ namespace Westhouse.DialBox.EditorTools
 
         private void OnPointerMove(PointerMoveEvent evt)
         {
-            //Debug the current grid position of the mouse
-            Vector2Int mouseGridPos = LocalToGrid(evt.localPosition);
-            snapDebug.text = $"{mouseGridPos.x} , {mouseGridPos.y}";
-            Vector2 snappedPos = GridToLocal(mouseGridPos);
-            snapDebug.style.left = snappedPos.x - cellWidth * scale * 0.5f;
-            snapDebug.style.top = snappedPos.y - cellHeight * scale * 0.5f;
+            // //Debug the current grid position of the mouse
+            // Vector2Int mouseGridPos = LocalToGrid(evt.localPosition);
+            // snapDebug.text = $"{mouseGridPos.x} , {mouseGridPos.y}";
+            // Vector2 snappedPos = GridToLocal(mouseGridPos);
+            // snapDebug.style.left = snappedPos.x - cellWidth * scale * 0.5f;
+            // snapDebug.style.top = snappedPos.y - cellHeight * scale * 0.5f;
 
 
             if(!dragging || !target.HasPointerCapture(evt.pointerId))
@@ -117,8 +117,8 @@ namespace Westhouse.DialBox.EditorTools
             Vector2 mouseOffset2 = evt.localMousePosition / scale;
 
             offset += mouseOffset2 - mouseOffset; // scale around mouse position
-            snapDebug.style.width = cellWidth * scale;
-            snapDebug.style.height = cellHeight * scale;
+            // snapDebug.style.width = cellWidth * scale;
+            // snapDebug.style.height = cellHeight * scale;
             
             Repaint();
         }

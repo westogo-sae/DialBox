@@ -1,6 +1,6 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/DialBox/Editor/DialBoxEditor.uss?fileID=7433441132597879392&amp;guid=83e1d228e3aafa9afb9fe0f628c3ea74&amp;type=3#DialBoxEditor" />
     <ui:VisualElement name="cell-default" class="cell-default cell-character" style="transition-duration: 1s;">
-        <ui:Label text="Label" name="label" style="flex-shrink: 1; flex-grow: 1; font-size: initial; -unity-text-align: middle-center; white-space: nowrap; text-overflow: clip; visibility: visible; overflow: hidden;" />
+        <ui:Label text="Character" name="label" style="flex-shrink: 1; flex-grow: 1; font-size: initial; -unity-text-align: middle-center; white-space: nowrap; text-overflow: clip; visibility: visible; overflow: hidden;" />
     </ui:VisualElement>
 </ui:UXML>

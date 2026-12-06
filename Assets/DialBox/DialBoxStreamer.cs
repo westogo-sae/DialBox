@@ -11,16 +11,22 @@ namespace Westhouse.DialBox
         private DialNode currentNode;
         private List<DialNode> routeHistory;
 
+        /// <summary>
+        ///  If the current node has any Prompted options set
+        /// </summary>
         public bool HasPromptOptions {
         get{
             return currentNode.HasOptionPrompts;
         }}
 
+        /// <summary>
+        /// The Currently active speaker if any (null if none)
+        /// </summary>
         public DialCharacter activeSpeaker {get; private set;}
         /// <summary>
-        /// All Dialogue Effects that Triggered since Last Next call;
+        /// all dialogue effects triggered since last Dialogue Node, Use this to update characters
         /// </summary>
-        public List<DialEffect> DialogueEffectsTriggered {get; private set;}
+        public List<DialEffect> dialogueEffectsTriggered {get; private set;}
         public DialBoxStreamer(DialBox dialBox)
         {
             if(dialBox == null) throw new Exception("Cannot Initilise DialBoxStreamer with null dialbox, check references");
@@ -32,19 +38,23 @@ namespace Westhouse.DialBox
 
 
         /// <summary>
-        /// Checks if there are any dilogue nodes along a route
+        /// Checks if There are any more dialogue Nodes in Branch
         /// </summary>
-        /// <param name="route"></param>
-        /// <returns></returns>
+        /// <param name="route">The route to check if there are multiple</param>
+        /// <returns>true if no More Dialogue Nodes</returns>
         public bool EndOfBranch(int route = 0)
         {
             bool EOB = NextDialogue(route) == null;
-            List<DialEffect> tempEffects = DialogueEffectsTriggered;
+            List<DialEffect> tempEffects = dialogueEffectsTriggered;
             Previous();
-            DialogueEffectsTriggered = tempEffects; // reset any updated effects from traversal
+            dialogueEffectsTriggered = tempEffects; // reset any updated effects from traversal
             return(EOB);        
         }
 
+        /// <summary>
+        /// Checks if the current node has any child nodes at all. Warning: Use at own risk
+        /// </summary>
+        /// <returns></returns>
         public bool EndOfBranchRaw()
         {
             //no out nodes
@@ -52,14 +62,15 @@ namespace Westhouse.DialBox
         }
 
         /// <summary>
-        /// gets the Text of the Next Dialogue Node in Dialogue Tree, Warning will pass through nodes of other types!! 
-        /// Will populate DialogueEffectTriggered with effect nodes passed through;
+        /// Gets the Text of the Next Dialogue Node in the Dialogue Tree and moves the streamer forward. 
+        /// Will pass through nodes of other types!! 
         /// </summary>
-        /// <param name="route">The node option to traverse to is there are multiple</param>
-        /// <returns>null if end of branch</returns>
+        /// <param name="route">The route to traverse if there are multiple outputs / choices</param>
+        /// <returns>The next dialogue in the branch.
+        /// Will return null if end of branch</returns>
         public string NextDialogue(int route = 0)
         {
-            DialogueEffectsTriggered = new();
+            dialogueEffectsTriggered = new();
             do 
             { 
                 if(NextRaw(route) == null) return null;  //reached the end
@@ -73,10 +84,13 @@ namespace Westhouse.DialBox
         }
 
         /// <summary>
-        /// Load the Next Dialogue Node in Dialogue Tree using prompt option
+        /// Gets the Text of the Next Dialogue Node in the Dialogue Tree and moves the streamer forward. 
+        /// Will pass through nodes of other types!! 
         /// </summary>
-        /// <param name="routePromptOption">the prompted option for the next node</param>
-        /// <returns>null if requested prompt option does not exist</returns>
+        /// <param name="routePromptOption">The the prompt option of the route to traverse if there are multiple outputs / choices</param>
+        /// <returns>the next dialogue in the branch.
+        /// Will return null if end of Branch or no given prompt option does not exist
+        /// </returns>
         public string NextDialogue(string routePromptOption)
         {
             int optionIndex = -1;
@@ -101,8 +115,9 @@ namespace Westhouse.DialBox
 
 
         /// <summary>
-        /// Same functionality as Next, but includes buffers
+        /// Gets the Next Raw Node in, and moves streamer forward excactly one node. Warning: use at own risk
         /// </summary>
+
         public DialNode NextRaw(int route = 0)
         {
             List<DialNode> nextNodes = currentNode.NodeOutRefsRaw;
@@ -123,19 +138,23 @@ namespace Westhouse.DialBox
         private void AddCharacterEffectFromNode(CharacterDialNode node)
         {
             if(node.operation != CharacterDialNode.Operation.SPEAK) //prevent double adding speak effects
-                DialogueEffectsTriggered.Add(new CharacterEffect(node, loadedDial.localiser));
+                dialogueEffectsTriggered.Add(new CharacterEffect(node, loadedDial.localiser));
             if(node.setActive) // speak event occured add additionally
             {
                 CharacterSpeakEffect speakEff = new CharacterSpeakEffect(node, loadedDial.localiser);
-                DialogueEffectsTriggered.Add(speakEff); //add a speak specific Effect
+                dialogueEffectsTriggered.Add(speakEff); //add a speak specific Effect
                 activeSpeaker = speakEff.Character;
             }
         }
 
         /// <summary>
-        /// Moves the Streamer back up the tree along the route traversed
+        /// Gets the Text of the Previous Dialogue Node Traversed and moves the streamer backward. 
+        /// Will pass through nodes of other types!! 
         /// </summary>
-        /// <returns>null if start of tree</returns>
+        /// <returns> the previous dialogue traversed
+	    ///Will return null if at start of tree
+        ///</returns>
+
         public string Previous()
         {
             do 
@@ -153,7 +172,7 @@ namespace Westhouse.DialBox
         }
 
         /// <summary>
-        /// Same functionality as Reverse, but includes buffers
+        /// Gets the Raw Node in previous traversal path, and moves streamer backwards excactly one node. Warning: use at own risk
         /// </summary>
         public DialNode PreviousRaw()
         {
@@ -165,6 +184,12 @@ namespace Westhouse.DialBox
             return currentNode;
         }
 
+        /// <summary>
+        /// Gets the Prompted options of the current node if there is any
+        /// </summary>
+        /// <returns>the prompt options.
+        /// returns empty array if none
+        /// </returns>
         public string[] GetPromptOptions()
         {
             if(!HasPromptOptions) return new string[0];
@@ -185,6 +210,8 @@ namespace Westhouse.DialBox
         #region dialogue Effects
         public abstract class DialEffect
         {
+
+            /// <returns>returns the type of Dialeffect this is</returns>
             public new abstract DailEffectType GetType();
         }
 

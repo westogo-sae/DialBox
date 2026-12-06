@@ -33,7 +33,7 @@ public class DialBoxDebugReader : MonoBehaviour
 
             Debug.Log(nextDialogue + "\n");
 
-            foreach(var effect in dbStream.DialogueEffectsTriggered)
+            foreach(var effect in dbStream.dialogueEffectsTriggered)
             {
                 Debug.Log("Effect triggered: "+ effect.GetType());
                 //assume it is a character effeect
