@@ -251,6 +251,7 @@ namespace Westhouse.DialBox
                     case CharacterDialNode.Operation.HIDE: return DailEffectType.CHARACTER_HIDE;
                     case CharacterDialNode.Operation.MOVE: return DailEffectType.CHARACTER_MOVE;
                     case CharacterDialNode.Operation.SHOW: return DailEffectType.CHARACTER_SHOW;
+                    case CharacterDialNode.Operation.EXPRESS: return DailEffectType.CHARACTER_EXPRESS;
                     default: return DailEffectType.CHARACTER_SPEAK;
                 }
                 
@@ -274,6 +275,8 @@ namespace Westhouse.DialBox
             CHARACTER_HIDE,
             CHARACTER_MOVE,
             CHARACTER_SPEAK,
+            CHARACTER_EXPRESS,
+
         }
 
         #endregion

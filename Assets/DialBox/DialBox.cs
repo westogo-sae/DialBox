@@ -12,10 +12,6 @@ namespace Westhouse.DialBox
         public bool useLocaliser;
         public Localiser localiser;
 
-        void OnDestroy()
-        {
-            Debug.Log("Destroyed");
-        }
 
         void Reset() // initialize new Dialbox with a 0, 0 start node
         {
