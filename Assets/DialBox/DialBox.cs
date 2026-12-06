@@ -10,6 +10,12 @@ namespace Westhouse.DialBox
         [SerializeField]
         public List<VisualNode> vNodes;
         public bool useLocaliser;
+        public Localiser localiser;
+
+        void OnDestroy()
+        {
+            Debug.Log("Destroyed");
+        }
 
         void Reset() // initialize new Dialbox with a 0, 0 start node
         {
@@ -21,11 +27,13 @@ namespace Westhouse.DialBox
 
             vNodes = new(){startNode};
         }
+
+
         void OnEnable()
         {
-            #if UNITY_EDITOR
-                UnityEditor.EditorUtility.SetDirty(this);
-            #endif
+            // #if UNITY_EDITOR
+            //     UnityEditor.EditorUtility.SetDirty(this);
+            // #endif
         }
 
     }

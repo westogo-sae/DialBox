@@ -17,75 +17,64 @@ MonoBehaviour:
     span: 1
     name: start
     dialNode:
-      rid: 7671586319514206471
+      rid: 7671586319514206576
   - gridIndex: {x: 0, y: 1}
     span: 1
     name: 
     dialNode:
-      rid: 7671586319514206472
-  - gridIndex: {x: -1, y: 2}
-    span: 3
-    name: 
-    dialNode:
-      rid: 7671586319514206473
-  - gridIndex: {x: 1, y: 1}
-    span: 2
-    name: 
-    dialNode:
-      rid: 7671586319514206474
-  - gridIndex: {x: -1, y: 3}
+      rid: 7671586319514206577
+  - gridIndex: {x: 0, y: 2}
     span: 1
     name: 
     dialNode:
-      rid: 7671586319514206475
-  - gridIndex: {x: 2, y: 4}
+      rid: 7671586319514206578
+  - gridIndex: {x: 0, y: 3}
     span: 1
     name: 
     dialNode:
-      rid: 7671586319514206476
+      rid: 7671586319514206579
   useLocaliser: 0
   references:
     version: 2
     RefIds:
-    - rid: 7671586319514206471
+    - rid: 7671586319514206576
       type: {class: StartDialNode, ns: Westhouse.DialBox, asm: Assembly-CSharp}
       data:
+        label: 
         nodesIn: []
         nodesOut:
-        - rid: 7671586319514206472
-    - rid: 7671586319514206472
+        - rid: 7671586319514206577
+    - rid: 7671586319514206577
       type: {class: DialogueDialNode, ns: Westhouse.DialBox, asm: Assembly-CSharp}
       data:
+        label: passage 1
         nodesIn:
-        - rid: 7671586319514206471
+        - rid: 7671586319514206576
         nodesOut:
-        - rid: 7671586319514206473
-        content: 
-    - rid: 7671586319514206473
-      type: {class: BrancherDialNode, ns: Westhouse.DialBox, asm: Assembly-CSharp}
-      data:
-        nodesIn:
-        - rid: 7671586319514206472
-        - rid: 7671586319514206474
-        nodesOut:
-        - rid: 7671586319514206475
-    - rid: 7671586319514206474
+        - rid: 7671586319514206578
+        content: this is the first box
+        promptOptions: 0
+        optionPrompts:
+        - 
+    - rid: 7671586319514206578
       type: {class: DialogueDialNode, ns: Westhouse.DialBox, asm: Assembly-CSharp}
       data:
-        nodesIn: []
+        label: passage 2
+        nodesIn:
+        - rid: 7671586319514206577
         nodesOut:
-        - rid: 7671586319514206473
-        content: 
-    - rid: 7671586319514206475
+        - rid: 7671586319514206579
+        content: This is the second box
+        promptOptions: 0
+        optionPrompts:
+        - 
+    - rid: 7671586319514206579
       type: {class: DialogueDialNode, ns: Westhouse.DialBox, asm: Assembly-CSharp}
       data:
+        label: passage 3
         nodesIn:
-        - rid: 7671586319514206473
+        - rid: 7671586319514206578
         nodesOut: []
-        content: 
-    - rid: 7671586319514206476
-      type: {class: DialogueDialNode, ns: Westhouse.DialBox, asm: Assembly-CSharp}
-      data:
-        nodesIn: []
-        nodesOut: []
-        content: 
+        content: You could probably guess what this is
+        promptOptions: 0
+        optionPrompts: []

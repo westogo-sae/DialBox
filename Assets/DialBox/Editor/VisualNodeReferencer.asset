@@ -24,5 +24,5 @@ MonoBehaviour:
   - type: 4
     UXMLAsset: {fileID: 9197481963319205126, guid: 775519ebe4c253943997dfba672243ae, type: 3}
   - type: 5
-    UXMLAsset: {fileID: 9197481963319205126, guid: c9baf460b5cfce4cea8eba02bbeae97c, type: 3}
-  includeInDrawer: 02000000030000000400000005000000
+    UXMLAsset: {fileID: 9197481963319205126, guid: 647b7e8f7ba03060a9de6501b4a11fff, type: 3}
+  includeInDrawer: 020000000500000004000000

@@ -1,3 +1,5 @@
+using System;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 
@@ -6,6 +8,7 @@ namespace Westhouse.DialBox.EditorTools
     [CustomEditor(typeof(DialBox))]
     public class DialBoxInspector : Editor
     {
+        bool showLocaliserTools;
         public override void OnInspectorGUI()
         {   
             DialBox dialBox = target as DialBox;
@@ -25,12 +28,17 @@ namespace Westhouse.DialBox.EditorTools
             GUILayout.BeginHorizontal();
             GUILayout.Label("Use Localiser");
             dialBox.useLocaliser = EditorGUILayout.Toggle(dialBox.useLocaliser);
+            if(!dialBox.useLocaliser) dialBox.localiser = null; // unset if not using
             GUILayout.EndHorizontal();
 
             if(dialBox.useLocaliser)
             {
-                GUILayout.Label("Current Localiser: None");
+                dialBox.localiser = (Localiser)EditorGUILayout.ObjectField("localiser", dialBox.localiser, typeof(Localiser), false);
             }
+
+            showLocaliserTools = EditorGUILayout.Foldout(showLocaliserTools, "Localiser Utility");
+
+            //if(showLocaliserTools)
         }
     }
 }

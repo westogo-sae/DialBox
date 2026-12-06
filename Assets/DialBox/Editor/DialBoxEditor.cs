@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -23,12 +25,11 @@ namespace Westhouse.DialBox.EditorTools
 
         public DiagGridManipulator grid {get; private set;}
         public DialBox activeDialBox;
-        public DiagCellManipulator selectedCell;
+        public DiagCellManipulator selectedCell {get; private set;}
         //private fileDialogue
         public void CreateGUI()
         {
             active = this;
-            Debug.Log("bah");
 
             //assemble Visual node uxml references
             vNodeReferencer.AssembleHash();
@@ -53,12 +54,29 @@ namespace Westhouse.DialBox.EditorTools
 
             root.Q<IMGUIContainer>("inpsector-gui").onGUIHandler += OnDrawInpsector;
             validationLabel = root.Q<Label>("validation-label");
+
+
+            if(activeDialBox != null)
+            {
+                //Reload occured
+                Load(activeDialBox);
+            }
+        }
+
+        public void SelectCell(DiagCellManipulator cell)
+        {
+            if(selectedCell != null)
+                selectedCell.target.Children().First().RemoveFromClassList("cell-selected");
+            selectedCell = cell;
+            if(selectedCell != null)
+                selectedCell.target.Children().First().AddToClassList("cell-selected");            
         }
 
         private void OnDrawInpsector()
         {
             if(selectedCell == null) return;
             
+            GUILayout.Space(5);
             selectedCell.DrawNodeInpsector();
 
         }
@@ -143,11 +161,11 @@ namespace Westhouse.DialBox.EditorTools
             if(dialBox.vNodes != null)
                 foreach(var node in dialBox.vNodes)
                 {
-                    VisualTreeAsset nodeUXML = cellTreeAssetHash[node.dialNode.Type()];
+                    VisualTreeAsset nodeUXML = cellTreeAssetHash[node.dialNode.GetType()];
                     VisualElement cellElement = nodeUXML.Instantiate();
 
 
-                    DiagCellManipulator cellManipulator = DiagCellManipulator.newCellOfType(cellElement, node.dialNode.Type());
+                    DiagCellManipulator cellManipulator = DiagCellManipulator.newCellOfType(cellElement, node.dialNode.GetType());
                     //cellManipulator.ReadFromNode(node);
                     cellManipulator.LoadNode(node);
                     
@@ -164,6 +182,12 @@ namespace Westhouse.DialBox.EditorTools
 
         private void HashNodeInRow(int row, VisualNode newNode)
         {
+            if(activeDialBox == null) // i love random checks
+            {
+                Close();
+                return;
+            }
+
             if(!rowNodeHash.ContainsKey(row))
                 rowNodeHash.Add(row, new());
 
@@ -183,9 +207,11 @@ namespace Westhouse.DialBox.EditorTools
         }
 
 
-        // I apologise for this function
+        // I apologise for this horible function
+        // AI could never
         public void UpdateNodeReferences(VisualNode vNode)
         {
+            
             //remove active references on other nodes and self
             foreach(var inNode in vNode.dialNode.NodeInRefsRaw)
             {

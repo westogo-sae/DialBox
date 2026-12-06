@@ -135,7 +135,7 @@ namespace Westhouse.DialBox.EditorTools
 
         public void SetCellAsSelected(DiagCellManipulator cell)
         {
-            DialBoxEditor.active.selectedCell = cell;
+            DialBoxEditor.active.SelectCell(cell);
         }
 
         /// <summary>
