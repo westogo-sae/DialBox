@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
@@ -9,6 +10,7 @@ namespace Westhouse.DialBox.EditorTools
     public class DialBoxInspector : Editor
     {
         bool showLocaliserTools;
+        bool confirmDeletion;
         public override void OnInspectorGUI()
         {   
             DialBox dialBox = target as DialBox;
@@ -36,9 +38,64 @@ namespace Westhouse.DialBox.EditorTools
                 dialBox.localiser = (Localiser)EditorGUILayout.ObjectField("localiser", dialBox.localiser, typeof(Localiser), false);
             }
 
-            showLocaliserTools = EditorGUILayout.Foldout(showLocaliserTools, "Localiser Utility");
+            if(dialBox.localiser != null)
+            {
+                showLocaliserTools = EditorGUILayout.Foldout(showLocaliserTools, "Localiser Utility");
 
-            //if(showLocaliserTools)
+                if(showLocaliserTools)
+                {
+                    GUILayout.Space(5);
+                    if(GUILayout.Button("Clean & Populate"))
+                    {
+                        UpdateLocaliserReferences(dialBox);
+                    }
+                    GUILayout.Space(5);
+                    if(confirmDeletion)
+                    {
+                        GUILayout.BeginHorizontal();
+                        if(GUILayout.Button("Cancel")) confirmDeletion = false;
+                        if(GUILayout.Button("Purge"))
+                        {
+                            dialBox.localiser.Purge();
+                        }
+                        GUILayout.EndHorizontal();
+                        GUILayout.Label("Are you Sure?");
+                    }else
+                    {
+                        if(GUILayout.Button("Purge Localiser Data")) confirmDeletion = true;
+                    }
+                }
+            }
+        }
+
+        private void UpdateLocaliserReferences(DialBox dialbox)
+        {
+            List<string> dialContent = new();
+            List<string> dialOptions = new();
+            List<string> charNames = new();
+
+            foreach(var node in dialbox.vNodes)
+            {
+                switch(node.dialNode.GetType())
+                {
+                    case DialNodeType.DIALOGUE:
+                        DialogueDialNode dNode = node.dialNode as DialogueDialNode;
+                        dialContent.Add(dNode.content);
+                        if(dNode.HasOptionPrompts)
+                        {
+                            foreach(var option in dNode.optionPrompts)
+                                dialOptions.Add(option);
+                        }
+                    break;
+                    case DialNodeType.CHARACTER:
+                        charNames.Add((node.dialNode as CharacterDialNode).character.name);
+                    break;
+                        
+                }
+            }
+
+            dialbox.localiser.Clean(dialContent.ToArray(), dialOptions.ToArray(), charNames.ToArray());
+            dialbox.localiser.Populate(dialContent.ToArray(), dialOptions.ToArray(), charNames.ToArray());
         }
     }
 }

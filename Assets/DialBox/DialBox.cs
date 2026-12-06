@@ -31,9 +31,9 @@ namespace Westhouse.DialBox
 
         void OnEnable()
         {
-            // #if UNITY_EDITOR
-            //     UnityEditor.EditorUtility.SetDirty(this);
-            // #endif
+            #if UNITY_EDITOR
+                UnityEditor.EditorUtility.SetDirty(this);
+            #endif
         }
 
     }

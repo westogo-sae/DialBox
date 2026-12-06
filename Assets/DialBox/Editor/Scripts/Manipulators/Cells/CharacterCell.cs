@@ -51,7 +51,8 @@ namespace Westhouse.DialBox.EditorTools
 
             polyNode.character = (DialCharacter)EditorGUILayout.ObjectField(polyNode.character, typeof(DialCharacter), false);
 
-            polyNode.label = polyNode.character.characterName;
+            if(polyNode.character != null)
+                polyNode.label = polyNode.character.characterName;
             displayLabel.text = polyNode.label;
 
             if(polyNode.character == null) return;
@@ -63,7 +64,7 @@ namespace Westhouse.DialBox.EditorTools
             switch(polyNode.operation)
             {
                 case CharacterDialNode.Operation.SPEAK:
-                    polyNode.setActive = true;
+                    polyNode.setActive = false; // cheeky I know
                     SetAsActiveToggle(true);
                 break;
                 case CharacterDialNode.Operation.SHOW:
@@ -98,7 +99,7 @@ namespace Westhouse.DialBox.EditorTools
         private bool SetAsActiveToggle(bool value)
         {
             GUILayout.BeginHorizontal();
-            GUILayout.Label("Set As Active");
+            GUILayout.Label("Set As Speaker");
             bool valueOut = EditorGUILayout.Toggle(value);
             GUILayout.EndHorizontal();
             return valueOut;

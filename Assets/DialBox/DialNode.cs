@@ -128,7 +128,7 @@ namespace Westhouse.DialBox
     public class CharacterDialNode : DialNode
     {
         public override DialNodeType GetType() {return DialNodeType.CHARACTER;}
-        public Operation operation = Operation.SHOW;
+        public Operation operation = Operation.SPEAK;
         //character SO?
         [SerializeReference]
         public DialCharacter character;
