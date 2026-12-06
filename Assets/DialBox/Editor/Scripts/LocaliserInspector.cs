@@ -60,7 +60,7 @@ namespace Westhouse.DialBox.EditorTools
             if(localiser.characterNameBank != null && localiser.characterNameBank.Count > 0)
             {
                 containsCount++;
-                showCharNames = EditorGUILayout.Foldout(showCharNames, "Dialogue Content Bank");
+                showCharNames = EditorGUILayout.Foldout(showCharNames, "Character Name Bank");
                 if(showCharNames)
                 {
                     string[] keys = localiser.characterNameBank.Keys.ToArray();

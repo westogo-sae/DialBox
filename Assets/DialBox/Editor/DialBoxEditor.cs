@@ -196,6 +196,11 @@ namespace Westhouse.DialBox.EditorTools
             AddNodeInHorizontalOrder(newNode, nodeRow);
         }
 
+        public void RemoveFromRowHash(VisualNode vNode, int row)
+        {
+            rowNodeHash[row].Remove(vNode);
+        }
+
         public void UpdateNodeRowHash(VisualNode vNode, Vector2Int oldIndex, Vector2Int newIndex, bool hasOldIndex = true)
         {
             //remove from nodeRowHash
@@ -206,12 +211,8 @@ namespace Westhouse.DialBox.EditorTools
             HashNodeInRow(newIndex.y, vNode); // also orders nodes correctly
         }
 
-
-        // I apologise for this horible function
-        // AI could never
-        public void UpdateNodeReferences(VisualNode vNode)
+        public void DisposeNodeReferences(VisualNode vNode)
         {
-            
             //remove active references on other nodes and self
             foreach(var inNode in vNode.dialNode.NodeInRefsRaw)
             {
@@ -225,6 +226,13 @@ namespace Westhouse.DialBox.EditorTools
                 outNode.NodeInRefsRaw.Remove(vNode.dialNode); //Nodes In
             }
             vNode.dialNode.NodeOutRefsRaw = new();
+        }
+        // I apologise for this horible function
+        // AI could never
+        public void UpdateNodeReferences(VisualNode vNode)
+        {
+            
+            DisposeNodeReferences(vNode);
 
             //Search and update references to new node and reensure order of new nodes
             foreach(var newNode in SearchRowSpan(vNode.gridIndex.y-1, vNode.gridIndex.x, vNode.gridIndex.x + vNode.span)) // search above

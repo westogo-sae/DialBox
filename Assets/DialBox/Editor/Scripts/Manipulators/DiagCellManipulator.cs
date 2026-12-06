@@ -218,6 +218,9 @@ namespace Westhouse.DialBox.EditorTools
             grid.cells.Remove(this);
             DialBoxEditor.active.activeDialBox.vNodes.Remove(visualNode);
             target.RemoveFromHierarchy();
+
+            DialBoxEditor.active.RemoveFromRowHash(visualNode, gridIndex.y);
+            DialBoxEditor.active.DisposeNodeReferences(visualNode);
         }
 
         public void Repaint()
