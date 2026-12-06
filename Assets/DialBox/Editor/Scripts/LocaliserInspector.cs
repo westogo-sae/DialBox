@@ -2,7 +2,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
-namespace Westhouse.DialBox
+namespace Westhouse.DialBox.EditorTools
 {
 
     [CustomEditor(typeof(Localiser))]
